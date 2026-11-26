@@ -13,6 +13,8 @@
   const categories: { val: Category; label: string }[] = [
     { val: 'all',       label: 'All'       },
     { val: 'fullstack', label: 'Full-Stack' },
+    { val: 'realtime',  label: 'Real-Time' },
+    { val: 'desktop',   label: 'Desktop'   },
     { val: 'mobile',    label: 'Mobile'     },
     { val: 'security',  label: 'Security'   },
     { val: 'frontend',  label: 'Frontend'   },
@@ -20,7 +22,7 @@
 </script>
 
 <svelte:head>
-  <title>Projects — Ashraf Aminu</title>
+  <title>Projects | Ashraf Aminu</title>
 </svelte:head>
 
 <!--
@@ -39,7 +41,7 @@
         <p class="text-xs font-mono text-accent-500 uppercase tracking-widest mb-3">// portfolio</p>
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-zinc-900 dark:text-zinc-100 mb-4">All Projects</h1>
         <p class="text-zinc-500 text-sm sm:text-base max-w-lg leading-relaxed">
-          A collection of projects I've built — from Web3 platforms and encrypted messaging to inventory systems and mobile apps.
+          A collection of projects I've built, from Web3 platforms and encrypted messaging to inventory systems and mobile apps.
         </p>
       </div>
 
@@ -115,6 +117,11 @@
               </div>
 
               <div class="flex items-center gap-3 mt-auto pt-4 border-t border-zinc-100 dark:border-zinc-800">
+                <a href={`/projects/${project.id}`}
+                  class="flex items-center gap-1.5 text-xs font-semibold"
+                  style="color:{project.accent}">
+                  Case study →
+                </a>
                 {#if project.demo}
                   <a href={project.demo} target="_blank" rel="noopener"
                     class="flex items-center gap-1.5 text-xs font-semibold transition-colors hover:opacity-80"

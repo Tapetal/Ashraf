@@ -184,6 +184,7 @@
       border border-black/10 dark:border-white/10
       bg-white dark:bg-[#0d1117]"
       role="dialog"
+      tabindex="-1"
       on:click|stopPropagation={() => {}}
       on:keydown|stopPropagation={() => {}}
     >
@@ -248,7 +249,7 @@
 </div>
 
 <style>
-  /* ── Header: ALWAYS transparent — pill has its own background ── */
+  /* Header: ALWAYS transparent; pill has its own background */
   header { background: transparent !important; }
 
   /* On scroll: only add blur shadow to header, NOT a background fill */

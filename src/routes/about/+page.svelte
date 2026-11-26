@@ -5,10 +5,10 @@
   import DotGrid from '$lib/components/DotGrid.svelte';
 
   const facts = [
-    { label: 'Focus',     value: 'Full-Stack Dev'       },
-    { label: 'Status',    value: 'Open to work'          },
-    { label: 'Interests', value: 'AI · Games · Football' },
-    { label: 'Stack',     value: 'React · Node · Web3'   },
+    { label: 'Focus',     value: 'Full-Stack Engineering' },
+    { label: 'Location',  value: 'Abuja, Nigeria' },
+    { label: 'Delivery',  value: 'Product & Project Management' },
+    { label: 'Stack',     value: 'React · Node · Python · AI' },
   ];
 
   const sections = [
@@ -20,12 +20,12 @@
     {
       num: '02',
       title: 'Expertise',
-      body: 'I design and develop full-stack web applications using modern technologies like JavaScript, TypeScript, React.js, Node.js, MySQL, MongoDB & Firebase. I enjoy transforming ideas into high-performing digital solutions  from responsive web apps to cloud-powered services.',
+      body: 'I work across frontend, backend, databases, cloud services, and integrations. My experience spans React, Next.js, Vue, Node.js, Python, MongoDB, PostgreSQL, AWS, WebSockets, blockchain tooling, and AI systems.',
     },
     {
       num: '03',
       title: 'Motivation',
-      body: 'Technology gives me a way to solve problems that matter  faster workflows, automated systems, and tools that help people. I love seeing how software can turn complex processes into simple, scalable, and smarter solutions. Every project is a chance to learn, improve, and contribute something valuable.',
+      body: 'I enjoy translating product requirements into clear engineering work, coordinating delivery across teams, and building software that solves practical problems. I combine implementation experience with release planning, QA coordination, documentation, and stakeholder communication.',
     },
   ];
 </script>

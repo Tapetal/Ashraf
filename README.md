@@ -1,4 +1,4 @@
-# Ashraf Aminu — Portfolio
+# Ashraf Aminu | Portfolio
 
 A modern developer portfolio built with SvelteKit, TypeScript, and Tailwind CSS. The site showcases my projects, skills, experience, and contact information through a fast, accessible, and responsive user experience.
 

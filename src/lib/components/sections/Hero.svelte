@@ -3,11 +3,11 @@
   import DotGrid from '$lib/components/DotGrid.svelte';
 
   const tickerItems = [
-    'AVAILABLE FOR HIRE',
-    'FULL STACK ENGINEER',
-    'NEXT.JS · NODE.JS',
-    'MONGODB · AWS',
-    'WEB3 · HEDERA',
+    'FULL STACK DEVELOPMENT',
+    'TECHNOLOGY DELIVERY',
+    'AI APPLICATIONS',
+    'FINTECH · AGTECH',
+    'REAL-TIME SYSTEMS',
   ];
 </script>
 
@@ -21,7 +21,7 @@
   <!-- Top accent glow -->
   <div class="pointer-events-none absolute inset-0 z-0"
     style="background:radial-gradient(ellipse 70% 45% at 50% -5%, rgba(16,185,129,0.10) 0%, transparent 70%)"
-    aria-hidden="true" />
+    aria-hidden="true"></div>
 
   <div class="relative z-10 mx-auto w-full max-w-6xl px-5 py-28 sm:px-8 sm:py-32 lg:py-36">
     <div class="max-w-2xl space-y-8">
@@ -29,12 +29,15 @@
       <!-- Name -->
       <div class="space-y-2">
         <p class="text-sm font-mono uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400">
-          Hey, I'm
+          Hello, I'm
         </p>
         <h1 class="text-5xl font-black tracking-tight leading-none sm:text-6xl lg:text-7xl
           text-zinc-900 dark:text-white">
           {me.name}
         </h1>
+        <p class="text-sm font-mono uppercase tracking-[0.12em] text-accent-500 sm:text-base">
+          {me.title}
+        </p>
         <p class="text-base leading-8 text-zinc-500 dark:text-zinc-400 sm:text-lg max-w-xl pt-2">
           {me.heroBio}
         </p>
@@ -43,9 +46,9 @@
       <!-- Info cards  light-mode aware -->
       <div class="grid gap-3 sm:grid-cols-3">
         {#each [
-          { label: 'Availability', val: 'Freelance, Full-time & Contract' },
-          { label: 'Stack',        val: 'Next.js · Node · MongoDB'    },
-          { label: 'Focus',        val: 'Fullstack + Web3'             },
+          { label: 'Location', val: 'Abuja, Nigeria' },
+          { label: 'Role',     val: 'Full Stack Developer' },
+          { label: 'Delivery',  val: 'Technology Project Management' },
         ] as card}
           <div class="rounded-2xl border px-4 py-3.5
             border-black/8 bg-white/60 backdrop-blur-sm
@@ -60,7 +63,8 @@
 
       <!-- CTAs -->
       <div class="flex flex-wrap gap-3">
-        <a href="/projects" class="cta-primary">View featured work</a>
+        <a href="/projects" class="cta-primary">Explore My Work</a>
+        <a href="/contact" class="cta-ghost">Get in Touch</a>
         <a href={me.resume} target="_blank" rel="noopener noreferrer" class="cta-ghost">
           Download resume
         </a>

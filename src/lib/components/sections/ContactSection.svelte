@@ -68,7 +68,7 @@
     <!-- Mobile: memoji row + stacked cards. Desktop: side-by-side -->
     <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
 
-      <!-- Memoji — horizontal on mobile, vertical on desktop -->
+      <!-- Memoji, horizontal on mobile and vertical on desktop -->
       <div class="flex items-center gap-4 lg:flex-col lg:items-center lg:gap-4 lg:w-44 flex-shrink-0">
         <div class="relative flex-shrink-0">
           <div class="w-20 h-20 sm:w-28 sm:h-28 rounded-3xl overflow-hidden
@@ -93,7 +93,7 @@
         </div>
       </div>
 
-      <!-- Contact cards — 1 col on mobile, 2 col on sm+ -->
+      <!-- Contact cards, one column on mobile and two columns on larger screens -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
         {#each contacts as c}
           <a

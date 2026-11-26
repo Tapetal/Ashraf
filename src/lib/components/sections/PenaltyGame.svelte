@@ -29,7 +29,7 @@
     post: 6,
   };
 
-  // ── inGoal bounds — generous so bottom/corners register correctly ─────────
+  // inGoal bounds are generous so bottom and corners register correctly.
   const GOAL_HIT = {
     l: GOAL.cx - GOAL.w / 2 + GOAL.post,
     r: GOAL.cx + GOAL.w / 2 - GOAL.post,
@@ -122,8 +122,10 @@
     keeper.diveTargetX   = diveX;
     keeper.diveTargetY   = diveY;
     keeper.diveAngle     = diveZone === 'left' ? -0.75 : diveZone === 'right' ? 0.75 : 0;
-    keeper.diveSpeed     = attempts < 3 ? 0.09 : clamp(0.045 + goals * 0.006, 0.045, 0.10);
-    keeper.reactionTimer = attempts < 3 ? 8   : clamp(26 - goals * 2, 8, 26);
+    keeper.diveSpeed = attempts < 3 ? 0.09 : clamp(0.045 + goals * 0.006, 0.045, 0.10);
+    const normalReaction = attempts < 3 ? 8 : clamp(26 - goals * 2, 8, 26);
+    const framesUntilGoal = Math.ceil(1 / ball.speed);
+    keeper.reactionTimer = Math.min(normalReaction, Math.max(1, framesUntilGoal - 12));
     keeper.reacted = false; keeper.diving = false; keeper.diveProgress = 0;
   }
 
@@ -138,7 +140,7 @@
   function shoot() {
     if (phase !== 'aim') return;
 
-    // No clamping — ball goes exactly where player aimed
+    // No clamping; ball goes exactly where the player aimed.
     const tx = mouseX;
     const ty = mouseY;
 
@@ -159,7 +161,7 @@
   function resolveShot() {
     attempts++;
 
-    // Generous hit detection — full goal height, no trim
+    // Generous hit detection uses the full goal height.
     const inGoal = ball.tx >= GOAL_HIT.l && ball.tx <= GOAL_HIT.r
                 && ball.ty >= GOAL_HIT.t && ball.ty <= GOAL_HIT.b;
 
@@ -181,7 +183,7 @@
       lastResult='SAVED'; sideMessage='Keeper guessed your zone. Mix it up.';
     } else {
       streak=0; bigText={text:'MISSED',color:'#fbbf24',alpha:1.2};
-      lastResult='MISSED'; sideMessage='Aim inside the goal — corners are hardest to save.';
+      lastResult='MISSED'; sideMessage='Aim inside the goal. Corners are hardest to save.';
     }
 
     updateHUD(); phase='resolving';
@@ -218,7 +220,7 @@
       ctx!.fillStyle=g; ctx!.fillRect(0,0,LW,LH);
     });
 
-    // Crowd silhouette — two tiers
+    // Crowd silhouette uses two tiers.
     ctx.fillStyle='rgba(20,28,20,0.9)';
     ctx.beginPath();
     ctx.moveTo(0,LH*0.32);
@@ -327,13 +329,13 @@
     ctx.fillStyle='rgba(255,255,255,0.04)';
     ctx.fillRect(gx+pw, gy+pw, gw-pw*2, gh);
 
-    // ── Net — vertical lines ──
+    // Net vertical lines.
     ctx.strokeStyle='rgba(255,255,255,0.09)'; ctx.lineWidth=0.5;
     for(let i=0;i<=12;i++){
       const nx=gx+pw+(i/12)*(gw-pw*2);
       ctx.beginPath(); ctx.moveTo(nx,gy); ctx.lineTo(nx,gy+gh+DEPTH*0.7); ctx.stroke();
     }
-    // ── Net — horizontal lines ──
+    // Net horizontal lines.
     for(let j=0;j<=5;j++){
       const ny=gy+(j/5)*gh;
       ctx.beginPath(); ctx.moveTo(gx+pw,ny); ctx.lineTo(gx+gw-pw,ny); ctx.stroke();
@@ -407,7 +409,7 @@
     ctx.fillStyle='rgba(0,0,0,0.3)';
     ctx.beginPath(); ctx.ellipse(0,kh/2+4,kw*0.6,4,0,0,Math.PI*2); ctx.fill();
 
-    // Kit body — gradient for 3D feel
+    // Kit body uses a gradient for a 3D feel.
     const bodyGrad=ctx.createLinearGradient(-kw/2,0,kw/2,0);
     bodyGrad.addColorStop(0,'#e68a00');
     bodyGrad.addColorStop(0.5,'#f59e0b');
@@ -447,12 +449,12 @@
       const t=easeIn(Math.min(ball.progress,1));
       bx=lerp(BALL_HOME.x,ball.tx,t);
       by=lerp(BALL_HOME.y,ball.ty,t);
-      scale=lerp(1,0.32,t); // shrink more — stronger perspective
+      scale=lerp(1,0.32,t); // Shrink more for stronger perspective.
     } else if (phase==='resolving') return;
 
     const r=12*scale;
 
-    // Ground shadow — perspective ellipse that shrinks with ball
+    // Ground shadow is a perspective ellipse that shrinks with the ball.
     const shadowY=BALL_HOME.y+2;
     const shadowScaleX=lerp(1,0,easeIn(Math.min(ball.progress,1)));
     ctx.save();
@@ -483,9 +485,10 @@
 
     // Pentagon patches
     const patches=[[0,0],[0.42,0],[-.42,0],[0,.44],[0,-.44]];
+    const context = ctx;
     patches.forEach(([px,py])=>{
-      ctx.beginPath(); ctx.arc(px*r,py*r,r*0.23,0,Math.PI*2);
-      ctx.fillStyle='rgba(20,20,20,0.28)'; ctx.fill();
+      context.beginPath(); context.arc(px*r,py*r,r*0.23,0,Math.PI*2);
+      context.fillStyle='rgba(20,20,20,0.28)'; context.fill();
     });
 
     // Specular highlight
@@ -628,7 +631,7 @@
         <h2 class="text-3xl sm:text-4xl font-black text-zinc-900 dark:text-zinc-100">Penalty Lab</h2>
       </div>
       <p class="max-w-sm text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-        Aim and shoot. The keeper reads your patterns — mix up your zones to score.
+        Aim and shoot. The keeper reads your patterns, so mix up your zones to score.
       </p>
     </div>
 
@@ -653,7 +656,7 @@
             {/each}
           </div>
           <div class="grid grid-cols-2 gap-2">
-            {#each [[accuracy||'—','Accuracy'],[bestStreak,'Best streak']] as [v,l]}
+            {#each [[accuracy || 'N/A','Accuracy'],[bestStreak,'Best streak']] as [v,l]}
               <div class="rounded-xl bg-zinc-100 dark:bg-[#111827] px-3 py-2.5 text-center">
                 <p class="text-base font-bold text-zinc-900 dark:text-white">{v}</p>
                 <p class="text-[8px] uppercase tracking-[0.25em] text-zinc-400 mt-0.5">{l}</p>
@@ -671,9 +674,9 @@
         <div class="rounded-[24px] border border-white/8 bg-white/5 p-4">
           <p class="text-[9px] font-mono uppercase tracking-[0.3em] text-zinc-500 mb-2">How it works</p>
           <ul class="space-y-1.5 text-xs text-zinc-500 leading-relaxed">
-            <li><span class="text-zinc-800 dark:text-white font-medium">Aim</span> — move cursor to the goal</li>
-            <li><span class="text-zinc-800 dark:text-white font-medium">Power</span> — hold to charge</li>
-            <li><span class="text-zinc-800 dark:text-white font-medium">Shoot</span> — release to fire</li>
+            <li><span class="text-zinc-800 dark:text-white font-medium">Aim:</span> move cursor to the goal</li>
+            <li><span class="text-zinc-800 dark:text-white font-medium">Power:</span> hold to charge</li>
+            <li><span class="text-zinc-800 dark:text-white font-medium">Shoot:</span> release to fire</li>
             <li class="pt-1 text-zinc-400 dark:text-zinc-500">Keeper picks a zone. Right guess = save. Wrong = goal.</li>
           </ul>
         </div>

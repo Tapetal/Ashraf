@@ -62,6 +62,12 @@
 
               <!-- Links -->
               <div class="flex items-center gap-4">
+                <a href={`/projects/${project.id}`}
+                  class="flex items-center gap-1.5 text-xs font-semibold"
+                  style="color:{project.accent}">
+                  Case study
+                  <span aria-hidden="true">→</span>
+                </a>
                 {#if project.demo}
                   <a href={project.demo} target="_blank" rel="noopener"
                     class="flex items-center gap-1.5 text-xs font-semibold transition-colors"

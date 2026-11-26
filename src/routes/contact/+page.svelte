@@ -62,8 +62,8 @@
 </script>
 
 <svelte:head>
-  <title>Contact — Ashraf Aminu</title>
-  <meta name="description" content="Get in touch with Ashraf Aminu — full-stack engineer open to new projects." />
+  <title>Contact | Ashraf Aminu</title>
+  <meta name="description" content="Get in touch with Ashraf Aminu, a full-stack engineer open to new projects." />
 </svelte:head>
 
 <div class="relative min-h-screen bg-[#f8fafc] dark:bg-[#070b0f]">
@@ -208,7 +208,7 @@
       <!-- ── Sidebar: memoji + contact links ──────────────────────── -->
       <div class="flex flex-col gap-3 w-full">
 
-        <!-- Memoji card — horizontal layout (compact on all sizes) -->
+        <!-- Memoji card, horizontal layout (compact on all sizes) -->
         <div class="rounded-2xl sm:rounded-3xl border p-4 sm:p-5 flex items-center gap-4
           border-zinc-200 dark:border-zinc-800
           bg-white dark:bg-surface-800">
@@ -234,7 +234,7 @@
           </div>
         </div>
 
-        <!-- Contact links — always single column for readability -->
+        <!-- Contact links, always single column for readability -->
         <div class="space-y-2">
           {#each contacts as c}
             <a
